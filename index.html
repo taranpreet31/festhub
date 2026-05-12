@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>🎪 FestHub - Chitkara University Fest Manager 2026</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Add this right after body tag start -->
+<div class="user-greeting" style="position: fixed; top: 10px; right: 20px; z-index: 1000;">
+  <div class="user-card" style="background: rgba(255,106,61,0.9); backdrop-filter: blur(10px); padding: 8px 20px; border-radius: 50px; box-shadow: 0 4px 15px rgba(0,0,0,0.2);">
+    <span id="displayUserName" style="color: white; font-weight: 600;">👤 Guest</span>
+    <button id="changeNameBtn" style="background: white; border: none; margin-left: 10px; padding: 4px 12px; border-radius: 30px; cursor: pointer; font-size: 12px;">Change Name</button>
+  </div>
+</div>
+<div class="app-container">
+  <!-- Header Section -->
+  <header class="fest-header">
+    <div class="logo-area">
+      <h1 class="fest-title">🎪 FESTHUB</h1>
+      <p class="fest-subtitle">Chitkara University · Annual Fest 2026 · Ignite the Spirit</p>
+    </div>
+    <div class="header-stats">
+      <div class="stat-badge">📅 5–7 JUNE 2026</div>
+      <div class="stat-badge">📍 CHITKARA UNIVERSITY, RAJPURA</div>
+    </div>
+  </header>
+
+  <!-- Navigation Tabs -->
+  <nav class="tabs-nav">
+    <button class="tab-btn active" data-tab="events">
+      <span class="tab-icon">📅</span>
+      <span>Events</span>
+    </button>
+    <button class="tab-btn" data-tab="registrations">
+      <span class="tab-icon">✅</span>
+      <span>My Registrations</span>
+    </button>
+    <button class="tab-btn" data-tab="team">
+      <span class="tab-icon">👥</span>
+      <span>Team Matcher</span>
+    </button>
+    <button class="tab-btn" data-tab="budget">
+      <span class="tab-icon">💰</span>
+      <span>Budget Calc</span>
+    </button>
+    <button class="tab-btn" data-tab="announce">
+      <span class="tab-icon">📢</span>
+      <span>Announcements</span>
+    </button>
+  </nav>
+
+  <!-- ==================== EVENTS TAB ==================== -->
+  <div id="events" class="tab-pane active-pane">
+    <div class="section-header">
+      <h2>🎉 Chitkara Fest 2026 Events</h2>
+      <p>Register for exciting events and showcase your talent</p>
+    </div>
+    <div class="events-grid" id="eventsContainer"></div>
+  </div>
+
+  <!-- ==================== MY REGISTRATIONS TAB ==================== -->
+  <div id="registrations" class="tab-pane">
+    <div class="section-header">
+      <h2>✅ My Event Registrations</h2>
+      <p>Events you have successfully registered for</p>
+    </div>
+    <div id="myRegistrationsList" class="registrations-grid"></div>
+  </div>
+
+  <!-- ==================== TEAM MATCHER TAB ==================== -->
+  <div id="team" class="tab-pane">
+    <div class="section-header">
+      <h2>👥 Team Matcher</h2>
+      <p>Find teammates for group events or post your requirement</p>
+    </div>
+    
+    <div class="post-requirement-card">
+      <h3>📢 Post Your Requirement</h3>
+      <div class="form-group">
+        <input type="text" id="teamSkill" placeholder="What are you looking for? (e.g., Guitarist, Coder, Dancer)" class="form-input">
+      </div>
+      <div class="form-group">
+        <textarea id="teamDesc" rows="3" placeholder="Describe your requirement, event name, and expectations..." class="form-textarea"></textarea>
+      </div>
+      <div class="form-group">
+        <input type="text" id="teamContact" placeholder="Contact info (email/phone/insta)" class="form-input">
+      </div>
+      <button id="postRequirementBtn" class="btn-primary">➕ Post Requirement</button>
+    </div>
+    
+    <div class="opportunities-section">
+      <h3>🤝 Open Opportunities</h3>
+      <div id="teamRequirementsList" class="team-list"></div>
+    </div>
+  </div>
+
+  <!-- ==================== BUDGET CALCULATOR TAB ==================== -->
+  <div id="budget" class="tab-pane">
+    <div class="budget-card">
+      <h2>💰 Event Budget Calculator</h2>
+      <p class="budget-subtitle">Track your fest income vs expenses</p>
+      
+      <div class="budget-grid">
+        <div class="input-group income-group">
+          <label>🏆 Sponsorship & Ticket Sales (₹)</label>
+          <input type="number" id="incomeInput" value="50000" step="1000" class="budget-input">
+        </div>
+        <div class="input-group expense-group">
+          <label>🎪 Venue & Decoration (₹)</label>
+          <input type="number" id="venueCost" value="20000" step="1000" class="budget-input">
+        </div>
+        <div class="input-group expense-group">
+          <label>🎤 Artist & Food (₹)</label>
+          <input type="number" id="artistCost" value="18000" step="1000" class="budget-input">
+        </div>
+        <div class="input-group expense-group">
+          <label>📢 Marketing & Prints (₹)</label>
+          <input type="number" id="marketingCost" value="7000" step="500" class="budget-input">
+        </div>
+        <div class="input-group expense-group">
+          <label>💡 Miscellaneous (₹)</label>
+          <input type="number" id="miscCost" value="3000" step="500" class="budget-input">
+        </div>
+      </div>
+      
+      <button id="calcBudgetBtn" class="btn-calculate">📊 Calculate Balance</button>
+      
+      <div class="budget-summary">
+        <div class="summary-row">
+          <span>Total Income:</span>
+          <span id="totalIncome">₹50,000</span>
+        </div>
+        <div class="summary-row">
+          <span>Total Expenses:</span>
+          <span id="totalExpenses">₹48,000</span>
+        </div>
+        <div class="summary-divider"></div>
+        <div class="summary-row net-balance">
+          <span>Net Balance:</span>
+          <span id="netBalance">₹2,000</span>
+        </div>
+      </div>
+      <div id="budgetAdvice" class="budget-advice"></div>
+    </div>
+  </div>
+
+  <!-- ==================== ANNOUNCEMENTS TAB ==================== -->
+  <div id="announce" class="tab-pane">
+    <div class="notice-board">
+      <div class="notice-header">
+        <h2>📢 Announcement Board</h2>
+        <p>Latest updates from Chitkara Fest organizers</p>
+      </div>
+      <div id="announcementsList" class="announcements-list"></div>
+      
+      <div class="add-announcement-section">
+        <hr class="divider">
+        <h3>➕ Admin Announcement</h3>
+        <div class="announce-input-group">
+          <input type="text" id="newAnnounceText" placeholder="Enter announcement text..." class="announce-input">
+          <button id="addAnnounceBtn" class="btn-announce">📢 Post Announcement</button>
+        </div>
+        <p class="admin-note">⚠️ Only fest admins can post announcements</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
